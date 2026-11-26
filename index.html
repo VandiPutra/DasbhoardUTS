@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard SaaS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="sidebar" id="sidebar">
+        <div class="logo-details">
+            <i class='bx bx-cube'></i>
+            <span class="logo_name">SaaSAdmin</span>
+        </div>
+        <ul class="nav-links">
+            <li>
+                <a href="#" class="active">
+                    <i class='bx bx-grid-alt'></i>
+                    <span class="links_name">Dashboard</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-box'></i>
+                    <span class="links_name">Produk</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-user'></i>
+                    <span class="links_name">Pelanggan</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-line-chart'></i>
+                    <span class="links_name">Analitik</span>
+                </a>
+            </li>
+            <li>
+                <a href="#">
+                    <i class='bx bx-cog'></i>
+                    <span class="links_name">Pengaturan</span>
+                </a>
+            </li>
+            <li class="log_out">
+                <a href="#">
+                    <i class='bx bx-log-out'></i>
+                    <span class="links_name">Keluar</span>
+                </a>
+            </li>
+        </ul>
+    </div>
+
+    <section class="main-content">
+        <nav>
+            <div class="sidebar-button">
+                <i class='bx bx-menu' id="sidebarBtn"></i>
+                <span class="dashboard-title">Dashboard</span>
+            </div>
+            
+            <div class="search-box">
+                <input type="text" placeholder="Cari sesuatu...">
+                <i class='bx bx-search'></i>
+            </div>
+            
+            <div class="nav-icons">
+                <i class='bx bx-moon' id="theme-toggle" title="Ganti Tema"></i>
+                <i class='bx bx-bell' title="Notifikasi"></i>
+                <div class="profile-details">
+                    <img src="https://ui-avatars.com/api/?name=Admin&background=4361ee&color=fff" alt="Profile">
+                    <span class="admin_name">Admin System</span>
+                </div>
+            </div>
+        </nav>
+
+        <div class="dashboard-content">
+            
+            <div class="overview-boxes">
+                <div class="box">
+                    <div class="right-side">
+                        <div class="box-topic">Total Penjualan</div>
+                        <div class="number">1,024</div>
+                        <div class="indicator">
+                            <i class='bx bx-up-arrow-alt'></i>
+                            <span class="text">Naik dari kemarin</span>
+                        </div>
+                    </div>
+                    <i class='bx bx-cart-alt cart'></i>
+                </div>
+                <div class="box">
+                    <div class="right-side">
+                        <div class="box-topic">Total Produk</div>
+                        <div class="number">245</div>
+                        <div class="indicator">
+                            <i class='bx bx-up-arrow-alt'></i>
+                            <span class="text">Naik dari kemarin</span>
+                        </div>
+                    </div>
+                    <i class='bx bxs-box cart two'></i>
+                </div>
+                <div class="box">
+                    <div class="right-side">
+                        <div class="box-topic">Total Pelanggan</div>
+                        <div class="number">12,500</div>
+                        <div class="indicator">
+                            <i class='bx bx-up-arrow-alt'></i>
+                            <span class="text">Naik dari kemarin</span>
+                        </div>
+                    </div>
+                    <i class='bx bx-user cart three'></i>
+                </div>
+                <div class="box">
+                    <div class="right-side">
+                        <div class="box-topic">Total Pendapatan</div>
+                        <div class="number">Rp 450 Jt</div>
+                        <div class="indicator down">
+                            <i class='bx bx-down-arrow-alt down'></i>
+                            <span class="text">Turun dari kemarin</span>
+                        </div>
+                    </div>
+                    <i class='bx bx-wallet cart four'></i>
+                </div>
+            </div>
+
+            <div class="bottom-data">
+                <div class="chart-container">
+                    <h3>Statistik Penjualan (2026)</h3>
+                    <canvas id="salesChart"></canvas>
+                </div>
+
+                <div class="table-container">
+                    <div class="table-header">
+                        <h3>Daftar Produk</h3>
+                        <div class="search-table">
+                            <input type="text" id="searchProduct" placeholder="Cari nama produk...">
+                            <i class='bx bx-search'></i>
+                        </div>
+                    </div>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Nama Produk</th>
+                                <th>Kategori</th>
+                                <th>Harga</th>
+                                <th>Stok</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="product-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
